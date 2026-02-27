@@ -2,39 +2,88 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Unidad 2 - Geolocalización</title>
+<title>Unidad 2 - Implementación de API</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
 </head>
 <body>
 
-<nav class="navbar navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 <div class="container">
-<a class="navbar-brand" href="index.html">Volver</a>
+<a class="navbar-brand" href="index.html">Volver al Inicio</a>
 </div>
 </nav>
 
 <div class="container mt-5">
-<h2>Unidad 2 - Geolocalización</h2>
 
-<p>La geolocalización permite determinar la ubicación de un dispositivo mediante GPS o IP.</p>
+<h2>Unidad 2 - Implementación de API (Geolocalización)</h2>
 
-<div id="map" style="height:500px;"></div>
+<h4>¿Qué es la geolocalización?</h4>
+<p>
+La geolocalización es una tecnología que permite identificar la ubicación geográfica
+de un dispositivo mediante GPS, dirección IP o redes móviles.
+</p>
+
+<h4>Tipos de geolocalización más utilizados</h4>
+<ul>
+<li>GPS (Sistema de Posicionamiento Global)</li>
+<li>Geolocalización por IP</li>
+<li>Geolocalización por WiFi</li>
+<li>Geolocalización por redes móviles</li>
+</ul>
+
+<h4>Aplicaciones que utilizan geolocalización</h4>
+<ul>
+<li>Google Maps</li>
+<li>Uber</li>
+<li>Waze</li>
+<li>Facebook</li>
+<li>Rappi</li>
+</ul>
+
+<h4>¿Qué es una API?</h4>
+<p>
+Una API (Interfaz de Programación de Aplicaciones) es un conjunto de reglas que permite
+que diferentes aplicaciones se comuniquen entre sí.
+</p>
+
+<h4>¿Cómo se genera una clave API?</h4>
+<p>
+Se genera registrándose en la plataforma del proveedor del servicio (por ejemplo,
+Google Cloud), creando un proyecto y solicitando una clave para autenticar las solicitudes.
+</p>
+
+<hr>
+
+<h4>Mapa de Ubicación en Tiempo Real</h4>
+<p>Pulsa el botón para mostrar tu ubicación actual:</p>
+
+<button class="btn btn-primary mb-3" onclick="mostrarMapa()">Ver Mapa</button>
+
+<div id="map" style="height:500px; display:none;"></div>
 
 </div>
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script>
-var map = L.map('map').setView([0,0],2);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
 
-navigator.geolocation.getCurrentPosition(function(position){
-var lat = position.coords.latitude;
-var lon = position.coords.longitude;
-map.setView([lat,lon],15);
-L.marker([lat,lon]).addTo(map).bindPopup('Ubicación actual').openPopup();
-});
+<script>
+function mostrarMapa() {
+    document.getElementById("map").style.display = "block";
+
+    var map = L.map('map').setView([0,0],2);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    navigator.geolocation.getCurrentPosition(function(position){
+        var lat = position.coords.latitude;
+        var lon = position.coords.longitude;
+        map.setView([lat,lon],15);
+        L.marker([lat,lon]).addTo(map)
+        .bindPopup('Tu ubicación actual')
+        .openPopup();
+    });
+}
 </script>
 
 </body>
