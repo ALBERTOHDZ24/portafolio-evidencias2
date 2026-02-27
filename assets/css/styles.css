@@ -1,0 +1,18 @@
+body {
+    background-color: #f4f6f9;
+}
+
+.card {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
